@@ -1,3 +1,5 @@
+import { FAVICON_PATH } from "@/lib/server/constants.ts";
+
 export const escapeHtml = (value: string) =>
   value
     .replaceAll("&", "&amp;")
@@ -22,8 +24,8 @@ export const page = (
     <meta name="description" content="${
     escapeHtml(description ?? "The life and times of Jacob Heric")
   }" />
-    <link rel="icon" type="image/png" href="/image/me-bw.png" />
-    <link rel="shortcut icon" type="image/png" href="/image/me-bw.png" />
+    <link rel="icon" type="image/png" href="${FAVICON_PATH}" />
+    <link rel="shortcut icon" type="image/png" href="${FAVICON_PATH}" />
     <link rel="manifest" href="/manifest.json" />
     <link rel="stylesheet" href="/assets/styles.css" />
     <style>

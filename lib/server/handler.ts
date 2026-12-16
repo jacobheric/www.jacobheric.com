@@ -1,4 +1,4 @@
-import { PORT } from "@/lib/server/constants.ts";
+import { FAVICON_PATH, PORT } from "@/lib/server/constants.ts";
 import { redirect } from "@/lib/server/http.ts";
 import {
   renderAbout,
@@ -29,7 +29,7 @@ export const handler = async (req: Request): Promise<Response> => {
   }
 
   if (pathname === "/favicon.ico") {
-    return redirect("/image/me-bw.png", 302);
+    return redirect(FAVICON_PATH, 302);
   }
 
   if (pathname === "/") {

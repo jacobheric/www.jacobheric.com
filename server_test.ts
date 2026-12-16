@@ -1,5 +1,6 @@
 import { assertEquals, assertMatch } from "jsr:@std/assert@^1.0.14";
 import { POSTS } from "@/lib/posts/posts.ts";
+import { FAVICON_PATH } from "@/lib/server/constants.ts";
 import { handler } from "@/server.ts";
 
 Deno.test("home responds with html and etag", async () => {
@@ -40,7 +41,7 @@ Deno.test("random route redirects to a post", async () => {
 
 Deno.test("static images include immutable cache headers", async () => {
   const response = await handler(
-    new Request("http://localhost:8001/image/me-bw.png"),
+    new Request(`http://localhost:8001${FAVICON_PATH}`),
   );
   assertEquals(response.status, 200);
   assertEquals(
